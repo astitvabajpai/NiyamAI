@@ -216,6 +216,8 @@ class NiyamRetriever:
         """Full retrieval pipeline: dense + keyword → RRF → filter → rerank → dedup."""
         if not query or not query.strip():
             return []
+        if not self.bm25:
+            return []  # indexes not loaded (missing at startup)
         retrieval_k = retrieval_k or RETRIEVAL_K
         rerank_top_k = top_k or rerank_top_k or RERANK_TOP_K
 

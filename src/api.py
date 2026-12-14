@@ -291,6 +291,10 @@ async def query_endpoint(req: QueryRequest, request: Request):
     if not _check_rate(client_ip):
         raise HTTPException(status_code=429, detail="Too many requests. Please wait a moment.")
 
+    retriever = get_retriever()
+    if not retriever.bm25:
+        raise HTTPException(status_code=503, detail="Search indexes not available. The service is still starting up or indexes are missing.")
+
     if is_conversational_greeting(req.query):
         return QueryResponse(
             answer=GREETING_TEXT,
@@ -357,6 +361,13 @@ async def query_stream_endpoint(req: QueryRequest, request: Request):
     if not _check_rate(client_ip):
         return StreamingResponse(
             iter([f"data: {json.dumps({'type': 'error', 'message': 'Rate limit exceeded. Please wait a moment.'})}\n\n"]),
+            media_type="text/event-stream",
+        )
+
+    retriever = get_retriever()
+    if not retriever.bm25:
+        return StreamingResponse(
+            iter([f"data: {json.dumps({'type': 'error', 'message': 'Search indexes not available. The service is still starting up.'})}\n\n"]),
             media_type="text/event-stream",
         )
 
