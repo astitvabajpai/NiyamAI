@@ -1011,16 +1011,31 @@
             }
 
             header {
-                padding: 24px 0 18px;
-                margin-bottom: 28px;
+                padding: 20px 0 16px;
+                margin-bottom: 24px;
+                flex-wrap: wrap;
+                gap: 12px;
             }
 
             .brand-title {
-                font-size: 1.375rem;
+                font-size: 1.25rem;
+            }
+
+            .brand-tag {
+                display: none;
+            }
+
+            .org-badge {
+                font-size: 0.6rem;
+                padding: 2px 5px;
             }
 
             .preamble h1 {
-                font-size: 1.625rem;
+                font-size: 1.5rem;
+            }
+
+            .preamble p {
+                font-size: 0.95rem;
             }
 
             .stats-bar {
@@ -1028,41 +1043,107 @@
                 flex-wrap: wrap;
             }
 
+            .query-box {
+                padding: 10px;
+                margin-bottom: 20px;
+            }
+
             .query-input-row {
                 flex-direction: column;
+                gap: 0;
+            }
+
+            .query-field {
+                padding: 14px 16px;
+                font-size: 1rem;
+                border-bottom: 1px solid var(--border-subtle);
             }
 
             .btn-submit {
                 justify-content: center;
+                padding: 14px;
+                width: 100%;
+            }
+
+            .filter-row {
+                gap: 6px;
+                margin-top: 12px;
+            }
+
+            .filter-pill {
+                font-size: 0.72rem;
+                padding: 5px 10px;
+            }
+
+            .sample-queries {
+                margin-top: 16px;
+            }
+
+            .sample-list {
+                gap: 6px 12px;
+            }
+
+            .sample-item {
+                font-size: 0.85rem;
+            }
+
+            .briefing-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 14px 16px;
+            }
+
+            .briefing-actions {
+                width: 100%;
+                display: flex;
+                gap: 6px;
+            }
+
+            .action-btn {
+                flex: 1;
+                text-align: center;
+                font-size: 0.65rem;
+                padding: 6px 8px;
             }
 
             .briefing-body {
-                padding: 24px 20px;
-                font-size: 1.05rem;
+                padding: 20px 16px;
+                font-size: 1rem;
             }
 
             .evidence-section {
-                padding: 20px;
+                padding: 16px;
+            }
+
+            .evidence-card {
+                padding: 14px 16px;
+            }
+
+            .evidence-doc-name {
+                font-size: 0.9rem;
             }
 
             .followup-box {
                 flex-direction: column;
-                padding: 16px;
+                padding: 14px 16px;
+                gap: 0;
             }
 
             .followup-field {
-                border-right: none !important;
-                border-bottom-left-radius: 1px;
-                border-bottom-right-radius: 1px;
+                border-right: 1px solid var(--border-strong) !important;
+                border-radius: 1px 1px 0 0;
             }
 
             .followup-btn {
                 border-radius: 0 0 1px 1px;
                 width: 100%;
+                text-align: center;
+                padding: 12px;
             }
 
             .modal-bg {
-                padding: 16px;
+                padding: 12px;
             }
 
             .modal-card {
@@ -1071,22 +1152,57 @@
 
             .modal-head,
             .modal-body {
-                padding: 20px;
+                padding: 16px;
+            }
+
+            .modal-title {
+                font-size: 1rem;
+            }
+
+            footer {
+                margin-top: 48px;
+                font-size: 0.65rem;
             }
         }
 
         @media (max-width: 480px) {
+            .page-container {
+                padding: 0 12px 48px;
+            }
+
             .preamble h1 {
-                font-size: 1.375rem;
+                font-size: 1.25rem;
+            }
+
+            .stats-bar {
+                gap: 12px;
+            }
+
+            .stat-val {
+                font-size: 0.78rem;
             }
 
             .filter-row {
-                gap: 6px;
+                gap: 5px;
             }
 
             .filter-pill {
-                font-size: 0.72rem;
-                padding: 5px 10px;
+                font-size: 0.68rem;
+                padding: 4px 8px;
+            }
+
+            .briefing-body {
+                font-size: 0.95rem;
+                padding: 16px 14px;
+            }
+
+            .evidence-snippet {
+                font-size: 0.78rem;
+            }
+
+            .history-chip {
+                max-width: 180px;
+                font-size: 0.78rem;
             }
         }
     </style>
@@ -1425,6 +1541,10 @@
             setLoading(false);
             document.getElementById('answerCard').classList.add('visible');
             addCursor();
+            // Scroll to answer after a short delay so the element is painted
+            setTimeout(() => {
+                document.getElementById('answerCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 80);
         } else {
             const contentEl = followupTurnEl.querySelector('.turn-ai-content');
             currentCursor = document.createElement('span');
