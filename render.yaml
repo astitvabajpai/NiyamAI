@@ -51,7 +51,3 @@ services:
       # PORT is injected by Render automatically; no need to set it here.
       - key: API_HOST
         value: "0.0.0.0"
-
-      # ── Evaluation ────────────────────────────────────────────────────────
-      - key: EVAL_DATASET_PATH
-        value: ./data/eval_set.json
